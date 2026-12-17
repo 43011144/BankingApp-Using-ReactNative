@@ -29,7 +29,7 @@ The sign-in screen calls the Python API in `backend/`. The API delegates account
 
 ### Temporary local setup
 
-1. In Supabase, copy the project URL and publishable (or legacy anon) key. Copy `backend/.env.example` to `backend/.env` and set `SUPABASE_URL` and `SUPABASE_KEY`. Never use a service-role key in the app or this API.
+1. In Supabase, copy the project URL and publishable (or legacy anon) key. Copy `backend/.env.example` to `backend/.env` and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`. Never use a service-role key in the app or this API.
 2. Run `backend/supabase/schema.sql` once in the Supabase SQL Editor.
 3. Start the API from `backend/`:
 
@@ -53,7 +53,7 @@ The sign-in screen calls the Python API in `backend/`. The API delegates account
 The root `render.yaml` describes the web service. Push the repository to GitHub, then create a Render Blueprint from that repository. Render will install `backend/requirements.txt` and start the API with the Render-provided port. In the Render service settings, add:
 
 - `SUPABASE_URL`: the Supabase project URL.
-- `SUPABASE_KEY`: the Supabase publishable (or legacy anon) key. Do not use the service-role key.
+- `SUPABASE_PUBLISHABLE_KEY`: the Supabase publishable (or legacy anon) key. Do not use the service-role key.
 - `CORS_ORIGINS`: only if you serve the Expo web build; set it to the exact web app origin(s), comma separated. Native mobile requests do not use browser CORS.
 
 After Render deploys, check `https://<your-render-service>.onrender.com/health`. Then set the Expo app's root `.env` (or the Expo build environment) to `EXPO_PUBLIC_API_URL=https://<your-render-service>.onrender.com`, restart Expo, and reload/rebuild the app so the public URL is bundled. This URL is public; never put Supabase secrets in an `EXPO_PUBLIC_` variable.

@@ -25,11 +25,11 @@ class AuthResult(BaseModel):
 @lru_cache(maxsize=1)
 def get_supabase() -> Client:
     url = os.getenv("SUPABASE_URL")
-    key = os.getenv("SUPABASE_KEY")
+    key = os.getenv("SUPABASE_PUBLISHABLE_KEY") or os.getenv("SUPABASE_KEY")
     if not url or not key:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Set SUPABASE_URL and SUPABASE_KEY in backend/.env.",
+            detail="Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in the backend environment.",
         )
     return create_client(url, key)
 
