@@ -5,7 +5,10 @@ from pathlib import Path
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
-from gotrue.errors import AuthApiError
+try:
+    from supabase_auth.errors import AuthApiError
+except ImportError:  # Compatibility with older Supabase Python clients.
+    from gotrue.errors import AuthApiError
 from pydantic import BaseModel, EmailStr, Field
 from supabase import Client, create_client
 
